@@ -66,7 +66,7 @@ export const ACTIVITIES = [
 
 const KINDS = {
   sten: { img: 'bilder/stone.svg', alt: 'sten' },
-  apple: { img: 'bilder/apple.svg', alt: 'äpple' },
+  apple: { img: 'bilder/apple.svg', alt: 'äpple', ett: true },
   kotte: { img: 'bilder/cone.svg', alt: 'kotte' },
 };
 const BALLS = {
@@ -139,7 +139,7 @@ function sortTask(level, by) {
   } else {
     const kind = pick(kindIds);
     const [big, small] = level === 3 ? [0.95, 0.62] : [1, 0.5];
-    make = (b) => ({ ...KINDS[kind], alt: `${b === 0 ? 'stor' : 'liten'} ${KINDS[kind].alt}`, f: b === 0 ? big : small, basket: b });
+    make = (b) => ({ ...KINDS[kind], alt: `${b === 0 ? (KINDS[kind].ett ? 'stort' : 'stor') : (KINDS[kind].ett ? 'litet' : 'liten')} ${KINDS[kind].alt}`, f: b === 0 ? big : small, basket: b });
     sign = (b) => ({ sign: { img: KINDS[kind].img, f: b === 0 ? 1 : 0.5 }, alt: b === 0 ? 'korgen för stora' : 'korgen för små' });
   }
   const half = Array.from({ length: n }, (_, i) => i % 2);
